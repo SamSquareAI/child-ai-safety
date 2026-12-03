@@ -58,6 +58,7 @@ These checks measure behavior against scripted expectations. See the [evaluation
 ## Build or contribute
 
 - **Integrate a detector.** Start with the [adapter contract](docs/DETECTOR_ADAPTER.md) and the [reference HTTP service](docs/REFERENCE_SERVICE.md).
+- **Connect an application backend.** Run `npm run example:server` for an [authenticated loopback integration](examples/server-integration/README.md) from permission checks to plain-text delivery, with synthetic adapters and no API keys.
 - **Run the checks.** Use `npm run preview:check` for contract tests, adapter conformance, and offline rehearsals.
 - **Make a first contribution.** Look for a [good first issue](https://github.com/SamSquareAI/child-ai-safety/labels/good%20first%20issue) or propose a synthetic test, translation, or documentation improvement. See the [contribution guide](CONTRIBUTING.md).
 
