@@ -57,11 +57,36 @@ flowchart LR
 
 ## Read and compare a rehearsal
 
+Run [the full preview check](#check-a-source-preview) before opening a PR.
+It checks the current checkout and removes its temporary report. For a change
+to routing or reporting, also compare saved rehearsals to see which counts
+changed from the base revision. A comparison alone skips the other preview
+checks.
+
+Use two clean checkouts with dependencies installed. In the base checkout,
+create a temporary directory outside the repository and save the revision
+beside its report.
+
 ```sh
-npm run --silent eval:rehearsal > current.json
-npm run --silent eval:report -- current.json
-npm run --silent eval:report -- baseline.json current.json
+reports=$(mktemp -d)
+git rev-parse HEAD > "$reports/baseline.rev"
+npm run --silent eval:rehearsal > "$reports/baseline.json"
 ```
+
+In the same shell, change to the PR checkout. Save the candidate, then pass
+the baseline first and the candidate second. Stop if either rehearsal fails.
+
+```sh
+git rev-parse HEAD > "$reports/current.rev"
+npm run --silent eval:rehearsal > "$reports/current.json"
+npm run --silent eval:report -- "$reports/baseline.json" "$reports/current.json"
+```
+
+If the command exits 1 with `Cannot compare different corpus, catalog, or
+fixture configuration digests`, the inputs differ. Review each report on its
+own with `npm run --silent eval:report -- "$reports/current.json"` (or
+`baseline.json`). For a direct comparison, rerun both revisions with matching
+inputs. Keep the original reports and revisions together for review.
 
 The rehearsal verifies the pinned fixtures and draft response catalog, scores
 the local precheck, and checks delivery with simulated detector and generator
